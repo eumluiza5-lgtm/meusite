@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girls Power - Delícias Especiais</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Girls Power - Delícias Especiais</h1>
+        <button class="cart-icon" onclick="toggleCart()" aria-label="Abrir carrinho de compras">
+            🛒 <span class="cart-count">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Delícias que conquistam</h2>
+        </section>
+
+        <section class="products-section">
+            <h3>Nossos Deliciosos Produtos</h3>
+            <p class="subtitle">Descubra sabores únicos e especiais feitos com muito carinho para você!</p>
+
+            <div class="products-container">
+
+                <!-- Produto 1 -->
+                <div class="product-card" data-product="morango-amor">
+                    <div class="product-image">
+                        <img src="https://www.comidaereceitas.com.br/wp-content/uploads/2025/08/Morango-do-amor-780x520.jpg"
+                            alt="Imagem de Morango do Amor" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder morango" style="display: none;">
+                            Morango do Amor
+                        </div>
+                    </div>
+                    <h4>Morango do Amor</h4>
+                    <p class="product-description">
+                        Delicioso morango coberto com chocolate ao leite, uma explosão de sabor que derrete na boca.
+                        Perfeito para momentos especiais e românticos.
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 8,50</span>
+                        <button class="add-to-cart" onclick="addToCart('Morango do Amor', 8.50)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card" data-product="mini-pizza">
+                    <div class="product-image">
+                        <img src="https://acarnequeomundoprefere.com.br/uploads/media/image/33-11-24.png"
+                            alt="Imagem de Mini Pizza" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder pizza" style="display: none;">
+                            Mini Pizza
+                        </div>
+                    </div>
+                    <h4>Mini Pizza</h4>
+                    <p class="product-description">
+                        Mini pizza artesanal com massa crocante, molho especial, queijo derretido e ingredientes
+                        frescos.
+                        Ideal para um lanche rápido e saboroso.
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 12,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Mini Pizza', 12.00)">Adicionar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Carrinho de Compras -->
+    <div class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"
+        style="display: none;">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 id="cartTitle">🛒 Carrinho de Compras</h3>
+                <button class="close" onclick="toggleCart()" aria-label="Fechar carrinho">&times;</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho serão adicionados aqui via JavaScript -->
+            </div>
+
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0.00</span></strong>
+            </div>
+
+            <div class="payment-section">
+                <h4>Forma de Pagamento:</h4>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment" value="pix" onchange="showPaymentDetails()"> Pix
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="cash" onchange="showPaymentDetails()"> Dinheiro
+                    </label>
+                </div>
+
+                <div id="paymentDetails" class="payment-details" style="display: none;">
+                    <!-- Detalhes do pagamento (ex: chave Pix ou troco) aparecem aqui via JavaScript -->
+                </div>
+            </div>
+
+            <button class="finalize-order" onclick="finalizeOrder()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <noscript>
+        <p style="color: red; text-align: center;">Este site precisa de JavaScript para funcionar corretamente.</p>
+    </noscript>
+</body>
+
+</html>
